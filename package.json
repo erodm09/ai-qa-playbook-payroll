@@ -1,0 +1,39 @@
+{
+  "name": "ai-qa-playbook-payroll",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-assisted QA playbook for a fictional payroll app",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/api/server.ts",
+    "test": "npm run test:unit && npm run test:api",
+    "test:unit": "vitest run --tags-filter=\"!quarantine\"",
+    "test:api": "playwright test --project=api --grep-invert @quarantine",
+    "pretest:e2e": "playwright install chromium",
+    "test:e2e": "playwright test --project=e2e --grep-invert @quarantine",
+    "test:quarantine": "vitest run --tags-filter=quarantine --passWithNoTests && playwright test --grep @quarantine --pass-with-no-tests",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc",
+    "ai-review": "node scripts/ai-review-tests.ts"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
