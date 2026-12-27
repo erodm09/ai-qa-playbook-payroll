@@ -121,6 +121,7 @@ Tests tagged `@quarantine` leave the gate and run on their own. See the
 ## Leadership docs
 
 - [Writing a good test: guide for developers](docs/playwright-guide-for-developers.md)
+- [Test cases and test data in refinement](docs/refinement-guide.md)
 - [QA chapter: 90-day plan](docs/qa-chapter-90-day-plan.md)
 - [Flaky test quarantine policy](docs/flaky-test-quarantine.md)
 
