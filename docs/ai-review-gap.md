@@ -13,7 +13,7 @@ review that says "No problems found" looks the same as a review that could not c
 **The fix.** The request now includes `src/payroll/rules.ts`, a unit test checks that it does,
 and the prompt tells the model to work values out from it.
 
-**Not yet shown.** Whether the review now catches a wrong expected value. The evaluation has a
-case for it, and it has not been run.
+**After the fix.** In two evaluation runs the review caught the planted wrong expected value and
+worked out the right one. The review was not measured before the fix.
 
 **The lesson.** Before trusting a check, give it something it must fail.

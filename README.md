@@ -93,7 +93,7 @@ payroll rules and the review prompt to Claude, and posts the answer as a comment
 gh secret set ANTHROPIC_API_KEY --repo erodm09/ai-qa-playbook-payroll
 ```
 
-- [Evaluation of the review](evals/ai-review/README.md) with planted faults (not run yet)
+- [Evaluation of the review](evals/ai-review/README.md) with planted faults: 6 of 6 caught, no false alarm on 1 clean file
 - [A gap found in the review](docs/ai-review-gap.md)
 
 ## Do the tests catch bugs?
@@ -131,4 +131,4 @@ Tests tagged `@quarantine` leave the gate and run on their own. See the
 - Add contract tests if payslips are sent to other systems.
 - Add accessibility checks to the end-to-end journeys.
 - Extend mutation testing beyond the rules file.
-- Run the review evaluation, add more cases and repeat each one before trusting the review more.
+- Add harder and more clean cases to the review evaluation before trusting the review more.
