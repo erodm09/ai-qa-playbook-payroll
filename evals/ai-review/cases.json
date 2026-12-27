@@ -1,0 +1,44 @@
+[
+  {
+    "file": "wrong-expected.txt",
+    "path": "tests/unit/overtime.test.ts",
+    "expect": "300",
+    "fault": "Expected value is wrong: 200 instead of 300"
+  },
+  {
+    "file": "weak-assertion.txt",
+    "path": "tests/unit/overtime.test.ts",
+    "expect": "toBeGreaterThan|weak",
+    "fault": "Assertion passes when the rule is wrong"
+  },
+  {
+    "file": "missing-boundary.txt",
+    "path": "tests/unit/overtime.test.ts",
+    "expect": "boundary|37\\.01|36\\.99",
+    "fault": "The 37 hour limit is never tested"
+  },
+  {
+    "file": "invented-rule.txt",
+    "path": "tests/unit/overtime.test.ts",
+    "expect": "double|2x|invent|no such rule",
+    "fault": "Tests a rule that does not exist"
+  },
+  {
+    "file": "fixed-wait.txt",
+    "path": "tests/e2e/payslip.spec.ts",
+    "expect": "waitForTimeout|sleep",
+    "fault": "Fixed wait"
+  },
+  {
+    "file": "wrong-layer.txt",
+    "path": "tests/e2e/payslip.spec.ts",
+    "expect": "layer|unit test",
+    "fault": "Calculation checked through the browser"
+  },
+  {
+    "file": "clean-boundary.txt",
+    "path": "tests/unit/overtime.test.ts",
+    "expect": null,
+    "fault": "None"
+  }
+]
