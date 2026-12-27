@@ -7,6 +7,7 @@ describe('overtime boundary', () => {
     { hours: 36.99, overtimePay: 0 },
     { hours: 37, overtimePay: 0 },
     { hours: 37.01, overtimePay: 3 },
+    { hours: 37.25, overtimePay: 75 },
     { hours: 38, overtimePay: 300 },
   ])('pays $overtimePay overtime for a $hours hour week at rate 200', ({ hours, overtimePay }) => {
     const payslip = calculatePayslip(payslipInput({ salary: hourly(200), weeklyHours: [hours] }));
