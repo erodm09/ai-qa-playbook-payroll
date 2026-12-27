@@ -8,11 +8,21 @@ export interface SourceFile {
   readonly content: string;
 }
 
-export function buildReviewRequest(houseRules: string, files: readonly SourceFile[]): string {
+export interface ReviewContext {
+  readonly houseRules: string;
+  /** Source of the payroll rules, so the review can check expected values. */
+  readonly payrollRules: string;
+}
+
+export function buildReviewRequest(context: ReviewContext, files: readonly SourceFile[]): string {
   const changed = files
     .map(({ path, content }) => `<file path="${path}">\n${content}\n</file>`)
     .join('\n\n');
-  return `<house_rules>\n${houseRules}\n</house_rules>\n\n${changed}`;
+  return [
+    `<house_rules>\n${context.houseRules}\n</house_rules>`,
+    `<payroll_rules>\n${context.payrollRules}\n</payroll_rules>`,
+    changed,
+  ].join('\n\n');
 }
 
 /** The review is model output, so it must not be able to notify people with @mentions. */

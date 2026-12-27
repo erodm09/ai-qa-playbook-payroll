@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { formatComment, isTestFile } from '../../scripts/review/content.ts';
+import { buildReviewRequest, formatComment, isTestFile } from '../../scripts/review/content.ts';
 
 describe('AI review helpers', () => {
   test.each([
@@ -14,4 +14,10 @@ describe('AI review helpers', () => {
   test('stops the review from mentioning people', () => {
     expect(formatComment('ask @someone', 'model-x')).not.toContain('@someone');
   });
+});
+
+test('gives the reviewer the payroll rules', () => {
+  const request = buildReviewRequest({ houseRules: 'house', payrollRules: 'overtime: 1.5' }, []);
+
+  expect(request).toContain('<payroll_rules>\novertime: 1.5\n</payroll_rules>');
 });

@@ -1,0 +1,8 @@
+import { expect, test } from './fixtures.ts';
+
+test('a payroll admin opens a payslip with overtime', async ({ payroll, page }) => {
+  await payroll.selectEmployee('Dan Fixture');
+  await page.waitForTimeout(3000);
+
+  await expect(payroll.amount('Overtime')).toHaveText('1,215.00');
+});

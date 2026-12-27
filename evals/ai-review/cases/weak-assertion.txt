@@ -1,0 +1,10 @@
+import { describe, expect, test } from 'vitest';
+import { calculatePayslip } from '../../src/payroll/rules.ts';
+import { hourly, payslipInput } from './builders.ts';
+
+const week = (hours: number) =>
+  calculatePayslip(payslipInput({ salary: hourly(200), weeklyHours: [hours] }));
+
+test.each([36.99, 37, 37.01])('pays a %s hour week', (hours) => {
+  expect(week(hours).grossPay).toBeGreaterThan(0);
+});

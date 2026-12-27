@@ -4,11 +4,9 @@
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import Anthropic from '@anthropic-ai/sdk';
-import { buildReviewRequest, formatComment, isTestFile } from './review/content.ts';
+import { DEFAULT_MODEL, reviewFiles } from './review/claude.ts';
+import { formatComment, isTestFile } from './review/content.ts';
 import { postComment } from './review/github.ts';
-
-const DEFAULT_MODEL = 'claude-sonnet-5-5';
 
 function changedTestFiles(baseRef: string): string[] {
   const output = execFileSync(
@@ -17,19 +15,6 @@ function changedTestFiles(baseRef: string): string[] {
     { encoding: 'utf8' },
   );
   return output.split('\n').filter(isTestFile);
-}
-
-async function review(model: string, system: string, request: string): Promise<string> {
-  const message = await new Anthropic().messages.create({
-    model,
-    max_tokens: 16000,
-    system,
-    messages: [{ role: 'user', content: request }],
-  });
-  if (message.stop_reason !== 'end_turn') {
-    throw new Error(`The review did not finish (stop_reason: ${String(message.stop_reason)})`);
-  }
-  return message.content.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('\n');
 }
 
 async function main(): Promise<void> {
@@ -45,12 +30,8 @@ async function main(): Promise<void> {
   }
 
   const model = process.env.AI_MODEL ?? DEFAULT_MODEL;
-  const request = buildReviewRequest(
-    readFileSync('agents/CLAUDE.md', 'utf8'),
-    paths.map((path) => ({ path, content: readFileSync(path, 'utf8') })),
-  );
-  const prompt = readFileSync('agents/prompts/review-tests.md', 'utf8');
-  const comment = formatComment(await review(model, prompt, request), model);
+  const files = paths.map((path) => ({ path, content: readFileSync(path, 'utf8') }));
+  const comment = formatComment(await reviewFiles(model, files), model);
 
   const { GITHUB_REPOSITORY, PR_NUMBER, GITHUB_TOKEN } = process.env;
   if (GITHUB_REPOSITORY && PR_NUMBER && GITHUB_TOKEN) {

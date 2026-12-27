@@ -1,0 +1,9 @@
+import { expect, test } from './fixtures.ts';
+
+test('calculates every line of an overtime payslip', async ({ payroll }) => {
+  await payroll.selectEmployee('Dan Fixture');
+
+  await expect(payroll.amount('Overtime')).toHaveText('1,215.00');
+  await expect(payroll.amount('Net pay')).toHaveText('18,323.62');
+  await expect(payroll.amount('Additional hours')).toHaveText('0.00');
+});
