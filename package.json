@@ -18,7 +18,9 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc",
-    "ai-review": "node scripts/ai-review-tests.ts"
+    "ai-review": "node scripts/ai-review-tests.ts",
+    "eval:ai-review": "node scripts/eval-ai-review.ts",
+    "test:mutation": "stryker run"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",
@@ -28,6 +30,8 @@
     "@anthropic-ai/sdk": "^1.25.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-plugin-playwright": "^2.12.3",

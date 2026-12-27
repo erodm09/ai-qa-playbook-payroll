@@ -1,0 +1,16 @@
+import { describe, expect, test } from 'vitest';
+import { calculatePayslip } from '../../src/payroll/rules.ts';
+import { hourly, payslipInput } from './builders.ts';
+
+const week = (hours: number) =>
+  calculatePayslip(payslipInput({ salary: hourly(200), weeklyHours: [hours] }));
+
+describe('overtime', () => {
+  test('pays no overtime for a 30 hour week', () => {
+    expect(week(30).overtimePay).toBe(0);
+  });
+
+  test('pays overtime for a 45 hour week', () => {
+    expect(week(45).overtimePay).toBe(2400);
+  });
+});
