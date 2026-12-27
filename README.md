@@ -39,11 +39,11 @@ and open <http://localhost:3000>.
 
 ## Test pyramid
 
-| Layer                      | Tests | Why it exists                                                                                                              |
-| -------------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------- |
-| Unit (Vitest)              | 55    | Every payroll rule, boundary and rounding case. Fast and precise. 50 cover payroll and seed data, 5 the AI review helpers. |
-| API (Playwright `request`) | 16    | The contract: status codes, response shape, and rejecting bad input.                                                       |
-| End-to-end (Playwright)    | 5     | The journeys a payroll admin cannot work without.                                                                          |
+| Layer                      | Tests | Why it exists                                                                                                               |
+| -------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------- |
+| Unit (Vitest)              | 61    | Every payroll rule, boundary and rounding case. Fast and precise. 50 cover payroll and seed data, 11 the AI review helpers. |
+| API (Playwright `request`) | 16    | The contract: status codes, response shape, and rejecting bad input.                                                        |
+| End-to-end (Playwright)    | 5     | The journeys a payroll admin cannot work without.                                                                           |
 
 The rules are in one file: [`src/payroll/rules.ts`](src/payroll/rules.ts).
 
@@ -78,8 +78,8 @@ Agents draft; a person decides.
 
 ## AI review in CI
 
-On a pull request, the `ai-review` job sends the changed test files, the house rules and the
-review prompt to Claude, and posts the answer as a comment
+On a pull request, the `ai-review` job sends the changed test files, the house rules, the
+payroll rules and the review prompt to Claude, and posts the answer as a comment
 ([script](scripts/ai-review-tests.ts)).
 
 - The key is my own. It is read only from the `ANTHROPIC_API_KEY` environment variable, which
@@ -87,11 +87,21 @@ review prompt to Claude, and posts the answer as a comment
 - The model is `claude-sonnet-5-5`. Change it with the repository variable `AI_MODEL`.
 - Without a key the job says it was skipped and passes. Pull requests from forks do not run it.
 - It never blocks a merge. Nothing else in the repo needs a key.
-- Test files are sent to Anthropic's API. In a real company, agree that first.
+- Test files and the payroll rules are sent to Anthropic's API. In a real company, agree that first.
 
 ```bash
 gh secret set ANTHROPIC_API_KEY --repo erodm09/ai-qa-playbook-payroll
 ```
+
+- [Evaluation of the review](evals/ai-review/README.md) with planted faults (not run yet)
+- [A gap found in the review](docs/ai-review-gap.md)
+
+## Do the tests catch bugs?
+
+`npm run test:mutation` changes [`rules.ts`](src/payroll/rules.ts) in small ways and checks that a
+unit test fails each time. In the last run, all 56 mutants were killed or timed out. The tool does
+not change numbers, so the rates, limits and yearly-hours factors were also changed by hand, eight
+changes in all, and each made a test fail. This covers the rules file only, not the API or page.
 
 ## CI
 
@@ -119,6 +129,5 @@ Tests tagged `@quarantine` leave the gate and run on their own. See the
 - Handle weeks that span two pay periods, and corrections to closed periods.
 - Add contract tests if payslips are sent to other systems.
 - Add accessibility checks to the end-to-end journeys.
-- Run mutation testing on the rules, instead of breaking them by hand.
-- Measure whether the AI review finds real problems, using a set of tests with known faults,
-  before trusting it more.
+- Extend mutation testing beyond the rules file.
+- Run the review evaluation, add more cases and repeat each one before trusting the review more.
