@@ -41,7 +41,7 @@ and open <http://localhost:3000>.
 
 | Layer                      | Tests | Why it exists                                                                                                               |
 | -------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------- |
-| Unit (Vitest)              | 61    | Every payroll rule, boundary and rounding case. Fast and precise. 50 cover payroll and seed data, 11 the AI review helpers. |
+| Unit (Vitest)              | 62    | Every payroll rule, boundary and rounding case. Fast and precise. 51 cover payroll and seed data, 11 the AI review helpers. |
 | API (Playwright `request`) | 16    | The contract: status codes, response shape, and rejecting bad input.                                                        |
 | End-to-end (Playwright)    | 5     | The journeys a payroll admin cannot work without.                                                                           |
 
