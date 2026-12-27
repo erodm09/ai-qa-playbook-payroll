@@ -1,7 +1,5 @@
 # AI-assisted QA playbook (fictional payroll app)
 
-**Video walkthrough (3 minutes):** [VIDEO LINK]
-
 [![PR checks](https://github.com/erodm09/ai-qa-playbook-payroll/actions/workflows/pr.yml/badge.svg)](https://github.com/erodm09/ai-qa-playbook-payroll/actions/workflows/pr.yml)
 [![Nightly regression](https://github.com/erodm09/ai-qa-playbook-payroll/actions/workflows/nightly.yml/badge.svg)](https://github.com/erodm09/ai-qa-playbook-payroll/actions/workflows/nightly.yml)
 
